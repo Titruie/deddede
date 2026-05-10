@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confiscations de biens protestants en Dauphiné, 1688</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f6f2; --surface:#fbfaf7; --surface-2:#f1efe9;
+      --line:#d7d2c8; --line-soft:#e6e1d8;
+      --text:#28251d; --muted:#6f6a61; --faint:#8a8479;
+      --accent:#01696f; --accent-hover:#0c4e54; --accent-soft:#dcebea;
+      --warning:#7a4a00; --warning-bg:#fdf3e3; --warning-line:#e8d4b0;
+      --shadow:0 10px 30px rgba(40,37,29,.08);
+      --radius-sm:10px; --radius-md:16px; --radius-lg:24px; --max:1400px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter",system-ui,sans-serif;line-height:1.55;display:flex;flex-direction:column;min-height:100dvh;}
+    a{color:var(--accent);text-decoration:none;}
+    a:hover{text-decoration:underline;}
+    button,input,select{font:inherit}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+    .page{width:min(calc(100% - 32px),var(--max));margin:0 auto;padding:32px 0 0;flex:1;}
+
+    /* HERO */
+    .hero{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.35));border:1px solid var(--line-soft);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:28px;margin-bottom:14px;}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:14px;}
+    h1{margin:0 0 12px;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(2rem,1.2rem + 2.8vw,3.5rem);line-height:1.05;font-weight:700;max-width:18ch;}
+    .intro{margin:0 0 14px;max-width:82ch;color:var(--muted);font-size:1rem;}
+    .credits{margin:0;padding-top:14px;border-top:1px solid var(--line-soft);color:var(--text);font-size:.95rem;line-height:1.7;}
+
+    /* NOTICE */
+    .notice{display:flex;gap:14px;align-items:flex-start;background:var(--warning-bg);border:1px solid var(--warning-line);border-radius:var(--radius-md);padding:14px 18px;margin-bottom:14px;}
+    .notice-icon{font-size:18px;flex-shrink:0;margin-top:1px;}
+    .notice-body{font-size:.92rem;color:var(--warning);line-height:1.6;}
+    .notice-body strong{font-weight:700;}
+
+    /* STATS */
+    .stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:20px 24px;border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.55);}
+    .metric{background:var(--surface-2);border-radius:var(--radius-sm);padding:12px 14px;transition:background .2s,border-color .2s;border:1px solid transparent;}
+    .metric.active{background:var(--accent-soft);border-color:rgba(1,105,111,.2);}
+    .metric .label{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;}
+    .metric.active .label{color:var(--accent);}
+    .metric .value{font-size:22px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.2;}
+    .metric .sub{font-size:11px;color:var(--faint);margin-top:3px;}
+    .metric.active .sub{color:var(--accent-hover);}
+
+    /* PANEL */
+    .panel{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius-lg);box-shadow:var(--shadow);overflow:hidden;margin-bottom:24px;}
+    .panel-head{padding:18px 24px 16px;border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.55);}
+    .panel-head h2{margin:0 0 4px;font-size:1.1rem;font-weight:700;}
+    .panel-head-desc{color:var(--muted);font-size:.9rem;max-width:80ch;margin:0 0 14px;}
+    .panel-head-adi{font-size:.82rem;color:var(--faint);margin-top:6px;}
+    .panel-head-adi strong{color:var(--muted);}
+
+    /* MODE SELECTOR */
+    .mode-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:2px;}
+    .mode-seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;}
+    .mode-btn{
+      height:30px;padding:0 14px;border-radius:999px;border:none;
+      background:transparent;color:var(--muted);font-size:.8rem;font-weight:600;
+      cursor:pointer;transition:background .18s,color .18s;white-space:nowrap;
+    }
+    .mode-btn:hover{color:var(--text);}
+    .mode-btn.active{background:white;color:var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.1);}
+    .mode-info-btn{
+      font-size:.8rem;font-weight:600;color:var(--accent);
+      background:none;border:none;cursor:pointer;padding:0;
+      text-decoration:underline;text-underline-offset:2px;
+      white-space:nowrap;
+    }
+    .mode-info-btn:hover{color:var(--accent-hover);}
+
+    /* POPOVER MODE */
+    .mode-popover{
+      display:none;position:relative;
+      background:white;border:1px solid var(--line);border-radius:var(--radius-md);
+      padding:18px 20px;margin-top:12px;
+      box-shadow:0 8px 24px rgba(40,37,29,.1);
+      font-size:.88rem;line-height:1.65;
+    }
+    .mode-popover.visible{display:block;}
+    .mode-popover h4{margin:0 0 10px;font-size:.9rem;color:var(--text);font-weight:700;}
+    .mode-popover ol{margin:0;padding-left:18px;color:var(--muted);}
+    .mode-popover li{margin-bottom:8px;}
+    .mode-popover li strong{color:var(--text);}
+    .mode-popover-close{
+      position:absolute;top:12px;right:14px;
+      background:none;border:none;cursor:pointer;
+      color:var(--faint);font-size:16px;line-height:1;padding:2px 6px;
+      border-radius:6px;
+    }
+    .mode-popover-close:hover{background:var(--surface-2);color:var(--text);}
+
+    /* TOOLBAR */
+    .toolbar{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;align-items:end;gap:12px;padding:16px 24px;background:var(--surface);border-bottom:1px solid var(--line-soft);}
+    .field{display:flex;flex-direction:column;gap:5px;min-width:0;}
+    .field label{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);white-space:nowrap;}
+    .field input,.field select{height:40px;border:1px solid var(--line);background:white;color:var(--text);border-radius:10px;padding:0 10px;outline:none;font-size:.88rem;width:100%;}
+    .field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(1,105,111,.12);}
+    .btn{height:40px;border-radius:10px;border:1px solid var(--line);padding:0 16px;background:white;color:var(--text);cursor:pointer;transition:.18s ease;white-space:nowrap;font-size:.88rem;font-weight:500;}
+    .btn:hover{border-color:var(--accent);color:var(--accent);}
+    .btn-primary{background:var(--accent);border-color:var(--accent);color:white;}
+    .btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:white;}
+
+    /* RÉSULTATS */
+    .results{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--line-soft);color:var(--muted);font-size:.88rem;background:rgba(255,255,255,.45);}
+
+    /* TABLE */
+    .table-wrap{overflow:auto;max-height:65vh;background:white;}
+    table{width:100%;min-width:1280px;border-collapse:collapse;}
+    thead th{position:sticky;top:0;z-index:2;background:#f4f1eb;border-bottom:1px solid var(--line);padding:0;text-align:left;font-size:.75rem;color:var(--muted);white-space:nowrap;}
+    .sort-btn{width:100%;border:0;background:transparent;color:inherit;text-align:left;padding:11px 12px;font-weight:700;cursor:pointer;font-size:.75rem;}
+    .sort-btn:hover{color:var(--text);background:rgba(1,105,111,.05);}
+    tbody td{padding:11px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top;font-size:.88rem;}
+    tbody tr:hover td{background:#fcfbf8;}
+    tbody tr.is-collective td{background:#fffdf7;}
+    .mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.76rem;color:var(--faint);}
+    .badge{display:inline-flex;align-items:center;min-height:22px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font-size:.74rem;font-weight:600;white-space:nowrap;}
+    .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;}
+    .num-unit{font-size:.7rem;color:var(--faint);font-weight:400;margin-left:2px;}
+    .secondary{color:var(--muted);font-size:.82rem;}
+    .precisions{color:#514c43;font-size:.82rem;min-width:240px;}
+    .count-pill{
+      display:none;margin-top:5px;
+      font-size:.74rem;font-weight:600;color:var(--accent);
+      background:var(--accent-soft);border:1px solid rgba(1,105,111,.2);
+      border-radius:999px;padding:2px 8px;
+    }
+    .count-pill.visible{display:inline-block;}
+
+    /* FOOTER */
+    footer{width:min(calc(100% - 32px),var(--max));margin:0 auto;padding:20px 0 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line-soft);}
+    .footer-left{display:flex;flex-direction:column;gap:4px;}
+    .footer-copy{font-size:.82rem;color:var(--muted);}
+    .footer-contact{font-size:.82rem;color:var(--muted);}
+    .footer-contact a{color:var(--accent);}
+    .footer-right{display:flex;gap:10px;align-items:center;}
+    .btn-licence{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:white;color:var(--muted);font-size:.82rem;font-weight:600;cursor:pointer;transition:.18s ease;}
+    .btn-licence:hover{border-color:var(--accent);color:var(--accent);}
+    .btn-licence:active{border-color:var(--accent);color:var(--accent);}
+
+    /* MODALE */
+    .overlay{position:fixed;inset:0;background:rgba(28,26,22,.56);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50;}
+    .overlay.hidden{display:none !important;}
+    .modal{width:min(760px,100%);background:var(--surface);border:1px solid var(--line-soft);border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.18);overflow:hidden;}
+    .modal-head{padding:26px 26px 14px;border-bottom:1px solid var(--line-soft);}
+    .modal-head h3{margin:0 0 6px;font-family:"Source Serif 4",Georgia,serif;font-size:1.8rem;line-height:1.1;}
+    .modal-head p{margin:0;color:var(--muted);font-size:.95rem;}
+    .modal-body{padding:20px 26px 10px;}
+    .modal-body p{margin:0 0 10px;font-size:.95rem;}
+    .modal-credits{background:var(--surface-2);border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:.92rem;line-height:1.7;border:1px solid var(--line-soft);}
+    .license-more{display:none;margin-top:12px;padding:14px;border:1px solid var(--line);background:white;border-radius:14px;}
+    .license-more.visible{display:block}
+    .license-more ul{margin:0;padding-left:18px;color:var(--muted);font-size:.9rem;}
+    .license-more li+li{margin-top:6px}
+    .modal-actions{display:flex;justify-content:flex-end;gap:10px;padding:14px 26px 22px;}
+
+    /* NOTE MÉTHODOLOGIQUE */
+    .methode-wrap{margin-bottom:32px;}
+    .methode-toggle{
+      display:flex;align-items:center;gap:10px;
+      background:none;border:none;cursor:pointer;padding:0;
+      color:var(--accent);font-size:.9rem;font-weight:600;
+      text-decoration:underline;text-underline-offset:3px;
+    }
+    .methode-toggle:hover{color:var(--accent-hover);}
+    .methode-toggle svg{transition:transform .22s;flex-shrink:0;}
+    .methode-toggle.open svg{transform:rotate(180deg);}
+    .methode-body{
+      display:none;margin-top:14px;
+      background:var(--surface);border:1px solid var(--line-soft);
+      border-radius:var(--radius-lg);box-shadow:var(--shadow);
+      padding:28px 32px;
+    }
+    .methode-body.visible{display:block;}
+    .methode-body h3{
+      margin:0 0 14px;
+      font-family:"Source Serif 4",Georgia,serif;
+      font-size:1.25rem;font-weight:700;
+    }
+    .methode-body p{margin:0 0 12px;color:var(--muted);font-size:.95rem;line-height:1.7;max-width:80ch;}
+    .methode-body p:last-child{margin-bottom:0;}
+    .methode-body strong{color:var(--text);}
+    .hidden{display:none !important}
+
+    /* CARDS (vue mobile) */
+    .cards-wrap{display:none;padding:12px 16px;gap:10px;flex-direction:column;max-height:65vh;overflow-y:auto;background:white;}
+    .card{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius-md);padding:14px 16px;}
+    .card.is-collective{background:#fffdf7;}
+    .card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;}
+    .card-name{font-weight:700;font-size:.95rem;line-height:1.3;}
+    .card-id{font-family:ui-monospace,monospace;font-size:.72rem;color:var(--faint);margin-top:2px;}
+    .card-valeur{font-weight:700;font-size:1rem;color:var(--accent);white-space:nowrap;text-align:right;}
+    .card-valeur span{font-size:.7rem;font-weight:400;color:var(--faint);display:block;}
+    .card-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;font-size:.82rem;color:var(--muted);}
+    .card-meta strong{color:var(--text);font-weight:600;}
+    .card-field{font-size:.82rem;color:var(--muted);margin-bottom:3px;}
+    .card-field strong{color:var(--text);font-weight:600;}
+    .card-precisions{font-size:.82rem;color:#514c43;margin-top:8px;padding-top:8px;border-top:1px solid var(--line-soft);}
+    .card-badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;}
+
+    /* VIEW TOGGLE (mobile only) */
+    .view-toggle{display:none;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line-soft);background:var(--surface);}
+    .view-btn{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:white;color:var(--muted);font-size:.8rem;font-weight:600;cursor:pointer;transition:.18s;}
+    .view-btn.active{background:var(--accent);border-color:var(--accent);color:white;}
+
+    @media(max-width:1200px){
+      .stats-grid{grid-template-columns:repeat(3,1fr);}
+      .toolbar{grid-template-columns:1fr 1fr 1fr;align-items:end;}
+      .toolbar .field:first-child{grid-column:1/-1;}
+      .toolbar-reset{grid-column:3/4;justify-self:end;}
+    }
+    @media(max-width:720px){
+      .page{width:100%;padding:12px 0 0;}
+      footer{width:calc(100% - 24px);margin:0 auto;}
+      .hero{padding:16px;border-radius:var(--radius-md);margin:0 12px 12px;}
+      h1{font-size:1.4rem;}
+      .intro{font-size:.88rem;}
+      .credits{font-size:.82rem;}
+      .stats-grid{grid-template-columns:repeat(2,1fr);padding:10px 12px;gap:8px;}
+      .metric{padding:10px 12px;}
+      .metric .label{font-size:10px;}
+      .metric .value{font-size:16px;}
+      .metric .sub{font-size:10px;}
+      .panel{border-radius:var(--radius-md);margin-bottom:16px;}
+      .panel-head{padding:12px 12px 10px;}
+      .panel-head-desc{display:none;}
+      .panel-head h2{font-size:1rem;}
+      .mode-row{gap:8px;}
+      .mode-seg{flex-wrap:wrap;border-radius:var(--radius-sm);}
+      .mode-btn{font-size:.75rem;padding:0 10px;}
+      .toolbar{grid-template-columns:1fr;padding:10px 12px;gap:8px;}
+      .toolbar .field:first-child{grid-column:auto;}
+      .toolbar-reset{justify-self:stretch;}
+      .toolbar-reset .btn{width:100%;}
+      .field input,.field select{height:38px;font-size:.85rem;}
+      .results{align-items:flex-start;flex-direction:column;padding:8px 12px;font-size:.8rem;}
+      .view-toggle{display:flex;padding:8px 12px;}
+      .table-wrap{display:none;}
+      .table-wrap.view-active{display:block;}
+      .cards-wrap.view-active{display:flex;}
+      .cards-wrap{padding:10px 12px;gap:8px;}
+      .card{padding:12px 14px;}
+      .card-name{font-size:.9rem;}
+      .card-valeur{font-size:.95rem;}
+      .overlay{padding:12px;align-items:flex-end;}
+      .modal{border-radius:20px 20px 0 0;max-height:90vh;overflow-y:auto;}
+      .modal-head{padding:20px 18px 12px;}
+      .modal-head h3{font-size:1.3rem;}
+      .modal-body{padding:14px 18px 8px;}
+      .modal-body p{font-size:.88rem;}
+      .modal-credits{font-size:.85rem;padding:12px 14px;}
+      .modal-actions{padding:12px 18px 18px;}
+      footer{flex-direction:column;align-items:flex-start;padding:16px 0 24px;}
+      .methode-wrap{margin:0 12px 24px;}
+      .methode-body{padding:16px 14px;}
+    }
+    @media(max-width:380px){
+      .stats-grid{grid-template-columns:1fr 1fr;gap:6px;padding:8px;}
+      .metric .value{font-size:15px;}
+      h1{font-size:1.2rem;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MODALE LICENCE -->
+  <div class="overlay hidden" id="licenseOverlay" aria-modal="true" role="dialog" aria-labelledby="licenseTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="licenseTitle">Conditions d'utilisation</h3>
+        <p>Ces données sont diffusées sous licence <strong>CC BY-NC-ND 4.0</strong>.</p>
+      </div>
+      <div class="modal-body">
+        <div class="modal-credits">
+          Travail réalisé par <strong>Titouan Barthélémy</strong>, sous la direction de <strong>Naïma Ghermani</strong>,
+          dans le cadre du <strong>Master 1, UGA ARSH</strong>, 2026.<br>
+          <em>Déposséder : confiscation et effacement social des réformés dans le Dauphiné (1671-1715)</em>.
+        </div>
+        <p>Cette œuvre est mise à disposition selon les termes de la licence <strong>Creative Commons Attribution / Pas d'Utilisation Commerciale / Pas de Modification 4.0 International</strong> (CC BY-NC-ND 4.0). Toute reproduction ou diffusion est autorisée sous réserve de mention de l'auteur et de la source. Toute exploitation commerciale est prohibée. Toute modification, transformation ou adaptation de l'œuvre est interdite sans autorisation expresse de l'auteur. Le texte intégral de la licence est consultable à l'adresse : <a href="https://creativecommons.org/licenses/by-nc-nd/4.0" target="_blank" rel="noopener">creativecommons.org/licenses/by-nc-nd/4.0</a>.</p>
+        <button class="btn" type="button" id="moreBtn">Détail des composantes de la licence</button>
+        <div class="license-more" id="licenseMore">
+          <ul>
+            <li><strong>BY (Attribution)</strong> : toute reproduction ou diffusion doit mentionner le nom de l'auteur, l'intitulé du travail et le cadre universitaire dans lequel il a été produit.</li>
+            <li><strong>NC (Non Commercial)</strong> : l'exploitation de cette œuvre à des fins commerciales, directes ou indirectes, est interdite, y compris dans le cadre de publications à accès payant.</li>
+            <li><strong>ND (No Derivatives)</strong> : il est interdit de diffuser une version remaniée, transformée ou dérivée de cette œuvre. Seule la reproduction à l'identique, avec attribution, est autorisée.</li>
+            <li>Pour toute réutilisation excédant le cadre défini par la présente licence, une autorisation écrite préalable de l'auteur est requise.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="button" id="closeLicense">Accéder au tableau →</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">Corpus statistique · CC BY-NC-ND 4.0</div>
+      <h1>Confiscations de biens protestants en Dauphiné, 1688</h1>
+      <p class="intro">
+        Tableau documentaire consultable, triable et filtrable. Toutes les valeurs sont exprimées en <strong>livres tournois</strong>.
+        Toutes les sources sont conservées aux <strong>Archives Départementales de l'Isère (ADI)</strong>.
+      </p>
+      <p class="credits">
+        Travail réalisé par <strong>Titouan Barthélémy</strong>, sous la direction de <strong>Naïma Ghermani</strong>,
+        dans le cadre du Master 1, UGA ARSH, 2026.<br>
+        <em>Déposséder : confiscation et effacement social des réformés dans le Dauphiné (1671-1715)</em>.
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="tableTitle">
+      <div class="panel-head">
+        <h2 id="tableTitle">Tableau de données</h2>
+        <p class="panel-head-desc">Utilisez les filtres pour isoler un lieu, une composition familiale, un genre d'acquéreur ou une juridiction.</p>
+
+        <!-- SÉLECTEUR DE MODE -->
+        <div class="mode-row">
+          <div class="mode-seg" role="group" aria-label="Mode de comptage">
+            <button class="mode-btn active" data-mode="0">Actes de confiscation</button>
+            <button class="mode-btn" data-mode="1">Réformés, collectifs décomptés</button>
+          </div>
+          <button class="mode-info-btn" id="modeInfoBtn" type="button">en savoir plus</button>
+        </div>
+
+        <div class="mode-popover" id="modePopover">
+          <button class="mode-popover-close" id="modePopoverClose" aria-label="Fermer">✕</button>
+          <h4>Comment sont comptés les réformés confisqués ?</h4>
+          <ol>
+            <li>
+              <strong>Actes de confiscation</strong> : chaque ligne du tableau correspond à un acte de confiscation distinct.
+              Les entrées « Divers Religionnaires » (confiscations collectives touchant plusieurs personnes d'une même communauté) comptent pour <em>un seul acte</em>, comme les entrées individuelles.
+              Ce mode reflète le nombre de procédures juridiques enregistrées.
+            </li>
+            <li>
+              <strong>Réformés, collectifs décomptés</strong> : toutes les entrées comptent pour 1, y compris les confiscations individuelles, <em>sauf</em> les entrées « Divers Religionnaires » : pour celles-ci, le nombre de personnes explicitement mentionné dans la colonne <em>Précisions</em> remplace 1.
+              Ce mode donne une estimation plus juste du nombre de réformés touchés en rendant visible le poids réel des confiscations collectives.
+            </li>
+
+          </ol>
+        </div>
+
+        <p class="panel-head-adi"><strong>Sources :</strong> Archives Départementales de l'Isère (ADI), cotes 2C994, 2C995, 2C996, 2C997.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="metric active" id="metric-main">
+          <div class="label" id="metric-main-label">Actes de confiscation</div>
+          <div class="value" id="st-total">—</div>
+          <div class="sub" id="metric-main-sub">dans la sélection</div>
+        </div>
+        <div class="metric"><div class="label">Valeur totale</div><div class="value" id="st-val">—</div><div class="sub">livres tournois</div></div>
+        <div class="metric"><div class="label">Valeur moyenne</div><div class="value" id="st-moy">—</div><div class="sub" id="metric-moy-sub">par confiscation</div></div>
+        <div class="metric"><div class="label">Localités</div><div class="value" id="st-lieux">—</div><div class="sub">lieux distincts</div></div>
+        <div class="metric"><div class="label">Acquéreurs</div><div class="value" id="st-acq">—</div><div class="sub">personnes distinctes</div></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="field">
+          <label for="search">Recherche</label>
+          <input type="text" id="search" placeholder="Nom, lieu, acquéreur, bien, précisions…">
+        </div>
+        <div class="field">
+          <label for="f-comp">Composition</label>
+          <select id="f-comp">
+            <option value="">Toutes</option>
+            <option value="M">Homme seul</option>
+            <option value="F">Femme seule</option>
+            <option value="MF">Couple / famille</option>
+            <option value="X">Collectif / institution</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-genreAcq">Genre de l'acquéreur</label>
+          <select id="f-genreAcq">
+            <option value="">Tous genres</option>
+            <option value="M">Masculin</option>
+            <option value="F">Féminin</option>
+            <option value="X">Non défini</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-juridiction">Juridiction confiscatoire</label>
+          <select id="f-juridiction"><option value="">Toutes juridictions</option></select>
+        </div>
+        <div class="field">
+          <label for="f-lieu">Lieu</label>
+          <select id="f-lieu"><option value="">Tous les lieux</option></select>
+        </div>
+        <div class="toolbar-reset">
+          <button class="btn" type="button" id="resetBtn">Effacer</button>
+        </div>
+      </div>
+
+      <div class="results">
+        <div id="countLabel">—</div>
+        <div id="sortLabel">Tri : ID croissant</div>
+      </div>
+
+      <div class="view-toggle" id="viewToggle">
+        <span style="font-size:.8rem;font-weight:600;color:var(--muted);">Vue :</span>
+        <button class="view-btn active" id="viewBtnCards" type="button">Fiches</button>
+        <button class="view-btn" id="viewBtnTable" type="button">Tableau</button>
+      </div>
+
+      <div class="cards-wrap view-active" id="cardsWrap"></div>
+
+      <div class="table-wrap" id="tableWrap">
+        <table aria-describedby="tableTitle">
+          <thead>
+            <tr>
+              <th><button class="sort-btn" data-sort="id">ID</button></th>
+              <th><button class="sort-btn" data-sort="date">Date</button></th>
+              <th><button class="sort-btn" data-sort="lieu">Lieu</button></th>
+              <th><button class="sort-btn" data-sort="nom">Nom</button></th>
+              <th><button class="sort-btn" data-sort="prenom">Prénom</button></th>
+              <th><button class="sort-btn" data-sort="comp">Composition</button></th>
+              <th><button class="sort-btn" data-sort="bien">Bien confisqué</button></th>
+              <th><button class="sort-btn" data-sort="acquereur">Acquéreur</button></th>
+              <th><button class="sort-btn" data-sort="juridiction">Institution confiscatoire</button></th>
+              <th><button class="sort-btn" data-sort="valeur">Valeur (l.t.)</button></th>
+              <th><button class="sort-btn" data-sort="genreAcq">G. acq.</button></th>
+              <th><button class="sort-btn" data-sort="source">Source</button></th>
+              <th><button class="sort-btn" data-sort="precisions">Précisions</button></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- NOTE MÉTHODOLOGIQUE -->
+    <div class="methode-wrap">
+      <button class="methode-toggle" id="methodeToggle" type="button" aria-expanded="false" aria-controls="methodeBody">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        Note méthodologique
+      </button>
+      <div class="methode-body" id="methodeBody" role="region" aria-labelledby="methodeToggle">
+        <h3>Origine et construction du corpus</h3>
+        <p>
+          Les chiffres présentés dans ce tableau sont issus de <strong>registres d'audiences conservés aux Archives Départementales de l'Isère (ADI)</strong>,
+          contenant les procès-verbaux des enchères des biens confisqués sur les réformés du Dauphiné au cours de l'année <strong>1688</strong>,
+          soit dans les mois qui suivent immédiatement la Révocation de l'Édit de Nantes (octobre 1685).
+          Ces registres consignent, acte par acte, les biens mis en vente par les juridictions confiscatoires, les acquéreurs et les prix d'adjudication.
+        </p>
+        <p>
+          Chaque vente a été saisie individuellement dans cette base de données afin d'en tirer des informations quantitatives et qualitatives :
+          identification des réformés dépossédés, nature des biens confisqués, localisation géographique, profil des acquéreurs,
+          valeur des adjudications exprimée en <strong>livres tournois</strong>.
+          Certaines entrées correspondent à des confiscations collectives (dites « Divers Religionnaires »),
+          regroupant plusieurs réformés d'une même communauté sous un seul acte de vente.
+        </p>
+        <p>
+          Le corpus présenté ici couvre l'ensemble des juridictions dépouillées pour l'année 1688 :
+          la Sénéchaussée de Crest (2C996), la Sénéchaussée de Valance (2C995), le Baillage de Saint Marcellin (2C994) et la Judicature de Dye (2C997).
+          Les valeurs statistiques reflètent l'intégralité des actes recensés dans ces registres.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 Titouan Barthélémy, Master 1, UGA ARSH, dir. Naïma Ghermani</span>
+      <span class="footer-contact">Contact : <a href="mailto:titouan.barthelemy12@gmail.com">titouan.barthelemy12@gmail.com</a></span>
+    </div>
+    <div class="footer-right">
+      <button class="btn-licence" type="button" id="openLicenseFooter" aria-label="Consulter la licence CC BY-NC-ND 4.0">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        Licence CC BY-NC-ND 4.0
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const COLS = ["id","date","lieu","nom","prenom","comp","bien","acquereur","juridiction","valeur","precisions","source","genreAcq"];
+    const RAW = [
+["0001","22/6/1688","Crest","Dumont","Louis","M","Immeubles","Felix de la Balme","Sénéchaussée de Crest",120,"","2C996","M"],
+["0002","23/6/1688","Crest","Dumont","Michel","M","Immeubles","André Armory","Sénéchaussée de Crest",140,"","2C996","M"],
+["0003","23/6/1688","Crest","Lamandre","Louis","M,F","Immeubles","Maleval","Sénéchaussée de Crest",80,"Autres personnes : 1 F (mariée)","2C996","M"],
+["0004","23/6/1688","Crest","Chomet","Jean","M,F","Immeubles","Chomet","Sénéchaussée de Crest",40,"Autres personnes : 1 F (mariée)","2C996","M"],
+["0005","23/6/1688","Crest","Lacroix","Jean","M,F","Immeubles","Jean Bartholome","Sénéchaussée de Crest",16,"Autres personnes : 1 F (mariée)","2C996","M"],
+["0006","23/6/1688","Crest","Arthaud","David","M,F","Portion de maison","Brun","Sénéchaussée de Crest",6,"Autres personnes : 1 F (mariée)","2C996","M"],
+["0007","24/6/1688","Crest","Sandin","François","M,F","Immeubles","Jacques Guermand","Sénéchaussée de Crest",255,"Autres personnes : 1 F (mariée)","2C996","M"],
+["0008","23/6/1688","Crest","Clement","Marie","F","Immeubles","Jean Cotier","Sénéchaussée de Crest",8,"Soeur","2C996","M"],
+["0009","23/6/1688","Crest","Clement","Jeanne","F","Immeubles","Jean Cotier","Sénéchaussée de Crest",8,"Soeur","2C996","M"],
+["0010","23/6/1688","Crest","Dumont","Abraham","M,F","Immeubles","Anne Jobert","Sénéchaussée de Crest",140,"Autres personnes : 1 F (mariée)","2C996","F"],
+["0011","23/6/1688","Crest","Gruffe","Pierre","M,F","Immeubles","Estienne Aliure","Sénéchaussée de Crest",60,"Autres personnes : 1 F (mariée)","2C996","M"],
+["0012","24/6/1688","Crest","Dumont","Louis","M,F","Immeubles","Antoine Aymont Cassian","Sénéchaussée de Crest",50,"Autres personnes : 1 F (mariée)","2C996","M"],
+["0013","23/6/1688","Crest","Alausson","Louis","M,F","Immeubles","Simon Bourget","Sénéchaussée de Crest",22,"Autres personnes : 1 F (mariée)","2C996","M"],
+["0014","22/6/1688","Crest","Sandin","Jacques","M,F","Immeubles","Marguerite Ferrotin","Sénéchaussée de Crest",60,"Autres personnes : 1 F (mariée)","2C996","F"],
+["0015","23/6/1688","Crest","Consistoire","Consistoire","X","Cimetière","Bourjasson","Sénéchaussée de Crest",6,"","2C996","M"],
+["0016","24/6/1688","Crest","Chabert","Pierre","M,F","Immeubles","Louis Baud","Sénéchaussée de Crest",12,"Autres personnes : 1 F (mariée)","2C996","M"],
+["0017","22/6/1688","Espenet","Chaulaire","Pierre","M","Immeubles","François Archimard","Sénéchaussée de Crest",20,"","2C996","M"],
+["0018","22/6/1688","Sainte Croix","Divers","Religionnaires","X","Immeubles","Moyse Cheufils","Sénéchaussée de Crest",9,"5 personnes","2C996","M"],
+["0019","22/6/1688","Saint Julien en Quint","Divers","Religionnaires","X","Immeubles","Jacques Arbaud","Sénéchaussée de Crest",95,"26 personnes","2C996","M"],
+["0020","22/6/1688","Beaufort","Vincent","David","M","Immeubles","Jean Vincent","Sénéchaussée de Crest",1,"","2C996","M"],
+["0021","22/6/1688","Gigors et Lozeron","Eyraud","Jacques","M,F","Immeubles","Moyse Beranger","Sénéchaussée de Crest",18,"Autres personnes : 1 F (mariée)","2C996","M"],
+["0022","22/6/1688","Gigors et Lozeron","Granon Le Vieux","François","M","Immeubles","Pierre Granon","Sénéchaussée de Crest",25,"Et François Granon, son neveu","2C996","M"],
+["0023","22/6/1688","Gigors et Lozeron","Achard","François","M","Immeubles","Claude Piloux fille","Sénéchaussée de Crest",12,"","2C996","F"],
+["0024","22/6/1688","Gigors et Lozeron","Achard","Jean","M","Immeubles","Claude Bevergues","Sénéchaussée de Crest",12,"","2C996","M"],
+["0025","22/6/1688","Gigors et Lozeron","Rolland","David","M,F","Immeubles","David de Faysse","Sénéchaussée de Crest",6,"Autres personnes : 1 F (mariée)","2C996","M"],
+["0026","22/6/1688","Gigors et Lozeron","Peloux","Pierre","M,F","Immeubles","Isaac Bevergues","Sénéchaussée de Crest",18,"Autres personnes : 1 F = sa mère (Lucresse)","2C996","M"],
+["0027","22/6/1688","Gigors et Lozeron","Eyraud","Louis","M,F","Immeubles","David de Faysse","Sénéchaussée de Crest",8,"Autres personnes : 1 F (mariée)","2C996","M"],
+["0028","22/6/1688","Gigors et Lozeron","Arthaud","Jeanne","F","Immeubles","Jacques Arthaud","Sénéchaussée de Crest",8,"Mise en fille","2C996","M"],
+["0029","24/6/1688","Vaugelas","Divers","Religionnaires","X","Immeubles","Jean Eyraud","Sénéchaussée de Crest",105,"12 personnes","2C996","M"],
+["0030","22/6/1688","Saou","Chabrier","Daniel","M","Immeubles","Louis Silvestre","Sénéchaussée de Crest",13,"Ministre de la RPR (Pasteur) + biens du consistoire","2C996","M"],
+["0031","22/6/1688","Saou","Bardomenche","Marguerite","F","Immeubles","Louis Silvestre","Sénéchaussée de Crest",103,"","2C996","M"],
+["0032","22/6/1688","Poët Celar","Bouschet","Louis","M","Immeubles","Dauphine Bouschet","Sénéchaussée de Crest",36,"","2C996","X"],
+["0033","22/6/1688","Poët Celar","Magnan","Jacques","M","Immeubles","Pierre Bonnet","Sénéchaussée de Crest",17,"","2C996","M"],
+["0034","22/6/1688","Poët Celar","Goyt","Estienne","M","Immeubles","Pierre Augier","Sénéchaussée de Crest",12,"","2C996","M"],
+["0035","22/6/1688","Saint Vincent","Chevalier Theophile","Pierre","M,F","Immeubles","Antoine Bousson","Sénéchaussée de Crest",55,"Et Magdelaine Théophile (sa tante)","2C996","M"],
+["0036","22/6/1688","Saint Vincent","Jallifis","Estienne","M","Immeubles","Antoine Billon","Sénéchaussée de Crest",71,"Dit Chauvet","2C996","M"],
+["0037","22/6/1688","Saint Vincent","Bellon","Jeanne","F","Immeubles","Jean Antoine Bellon","Sénéchaussée de Crest",5,"","2C996","M"],
+["0038","22/6/1688","Saint Vincent","Escoffier","Paul","M,F","Immeubles","Charles Guimard","Sénéchaussée de Crest",28,"Autres personnes : 1 F (mariée)","2C996","M"],
+["0039","22/6/1688","Saint Vincent","Bevergues","Pierre","M","Immeubles","Antoine Bozon","Sénéchaussée de Crest",72,"Y compris ceux acquéris depuis 1 an","2C996","M"],
+["0040","22/6/1688","Saint Vincent","Chevalier","Judith","F","Immeubles","Marie Nicolas","Sénéchaussée de Crest",45,"Veuves (acquéreur et confisquée)","2C996","F"],
+["0041","22/6/1688","Saint Vincent","Moulin","David","M,F","Immeubles","Jacques Paillasson","Sénéchaussée de Crest",9,"Autres personnes : 1 F (mariée)","2C996","M"],
+["0042","22/6/1688","Saint Vincent","Courtois","Pierre","M,F","Immeubles","Jean Antoine Bellon","Sénéchaussée de Crest",67.25,"Autres personnes : 1 F (mariée)","2C996","M"],
+["0043","22/6/1688","Saint Vincent","Roumieu","Marie","F,M","Immeubles","Michel Roumieu","Sénéchaussée de Crest",12,"Et Moyse Escoffier","2C996","M"],
+["0044","22/6/1688","Saint Vincent","Escoffier","Jacques","M,F","Immeubles","Jacques Escoffier","Sénéchaussée de Crest",3,"Autres personnes : 1 F (mariée)","2C996","M"],
+["0045","22/6/1688","Saint Vincent","Cournot","Pierre, Jeanne et Estienne","2M1F","Immeubles","Jacques Paillasson","Sénéchaussée de Crest",9,"3 frères et sœurs","2C996","M"],
+["0046","22/6/1688","Saint Vincent","Savoye","Pierre","M,F","Immeubles","Pierre Bosblanc","Sénéchaussée de Crest",9,"Autres personnes : 1 F (mariée)","2C996","M"],
+["0047","22/6/1688","Saint Vincent","Escoffier","Jacques","M,F","Immeubles","Jean Aubert","Sénéchaussée de Crest",25,"Autres personnes : 1 F (mariée)","2C996","M"],
+["0048","22/6/1688","Saint Vincent","Bevergues","Estienne","M,F","Immeubles","Jean Cornieux","Sénéchaussée de Crest",4,"DIT BARON","2C996","M"],
+["0049","22/6/1688","Saint Vincent","Bevergues","Antoine","M","Immeubles","Jacques bénistant","Sénéchaussée de Crest",25,"DIT BARON","2C996","M"],
+["0050","23/6/1688","Saint Vincent","Bevergues","Pierre","M","Immeubles","Antoine Bouffon","Sénéchaussée de Crest",6,"dit Baron","2C996","M"],
+["0051","23/6/1688","Château Double et Peyrus","Divers","Religionnaires","X","Immeubles","Jean Guirimand","Sénéchaussée de Crest",67,"18 personnes","2C996","M"],
+["0052","22/6/1688","Combovin","Divers","Religionnaires","X","Immeubles","Claude Martin","Sénéchaussée de Crest",68,"11 Consistoire","2C996","M"],
+["0053","22/6/1688","Barcelonne","Divers","Religionnaires","X","Immeubles","Pierre Beynat","Sénéchaussée de Crest",124,"14 personnes","2C996","M"],
+["0054","22/6/1688","La Baume Cornillane","Eynard","Daniel et Jacques","M","Immeubles","Jacques Blain","Sénéchaussée de Crest",110,"Acquéreur = Maréchal, pères et fils","2C996","M"],
+["0055","22/6/1688","La Baume Cornillane","Estir","Daniel","M,F","Immeubles","Mathieu Paillasson","Sénéchaussée de Crest",4,"Et Marie Barneat (mariée)","2C996","M"],
+["0056","22/6/1688","La Baume Cornillane","Faure","Pierre","M,F","Immeubles","Jean Imbert","Sénéchaussée de Crest",20,"Autres personnes : 1 F (mariée)","2C996","M"],
+["0057","22/6/1688","La Baume Cornillane","Croisat","Marie","F","Immeubles","Jacques Crozat","Sénéchaussée de Crest",10,"Moitié des biens de ses père et mère","2C996","M"],
+["0058","22/6/1688","La Baume Cornillane","Bevergues","Jean","M","Immeubles","Lacarie Bevergues","Sénéchaussée de Crest",10,"","2C996","X"],
+["0059","22/6/1688","La Baume Cornillane","Comte","Jean","M,F","Immeubles","Hugues Comte","Sénéchaussée de Crest",10,"Autres personnes : 1 F (mariée)","2C996","M"],
+["0060","22/6/1688","La Baume Cornillane","Comte","Jean","M,F","Immeubles","Jacques Comte","Sénéchaussée de Crest",10.5,"Autres personnes : 1 F (mariée)","2C996","M"],
+["0061","22/6/1688","Ourche","Faure","Moyse","M","Moitié d'un pré","Pierre Leyga","Sénéchaussée de Crest",5,"","2C996","M"],
+["0062","22/6/1688","Montmeyran","Divers","Religionnaires","X","Immeubles","Antoine Niry","Sénéchaussée de Crest",90,"9 dont David Achard","2C996","M"],
+["0063","22/6/1688","Eurre","Guermiand","Louis Antoine","M,F,E","Immeubles","Jean Dallesard","Sénéchaussée de Crest",12,"Autres personnes : 1 F (mariée), 1 E","2C996","M"],
+["0064","22/6/1688","Eurre","Rouin","Marc","M,F,E","Immeubles","Jean Dallesard","Sénéchaussée de Crest",31,"Autres personnes : 1 F (mariée), 1 E","2C996","M"],
+["0065","22/6/1688","Eurre","Consistoire","Consistoire","X","Immeubles","Jacques Huvet","Sénéchaussée de Crest",8,"Jacques Huvet = Prieur d'Eurre","2C996","M"],
+["0066","22/6/1688","Allex","Astier","Alexandre","M","Immeubles","Claude Rebout","Sénéchaussée de Crest",54,"","2C996","M"],
+["0067","4/7/1688","Saint Marcellin","Vicar","David","M","Immeubles","Jean Lambeur","Baillage de Saint Marcellin",0.1,"","2C994","M"],
+["0068","4/7/1688","Rencurel","Herrot Fils","Daniel","M","Immeubles","Pascal","Baillage de Saint Marcellin",36,"","2C994","M"],
+["0069","4/7/1688","Contamine","Jaquin","Abraham","M","Immeubles","Pierre Barbier","Baillage de Saint Marcellin",100,"","2C994","M"],
+["0070","4/7/1688","Péage de Pizançon","Pommeyrol","Susane","M,F","Immeubles","Claude Guery","Baillage de Saint Marcellin",105,"Autres personnes : Jean Pommeyrol (Mari)","2C994","M"],
+["0071","7/7/1688","Romans","Divers","Religionnaires","X","Maison de pierre","Jacques Simonnet","Baillage de Saint Marcellin",80,"","2C994","M"],
+["0072","4/7/1688","Romans","Bercofer","","F","Maison","François Satavier","Baillage de Saint Marcellin",36,"","2C994","M"],
+["0073","5/7/1688","Bressieux","Clerc","Abraham","M,F","Immeubles","Hugues Clerc","Baillage de Saint Marcellin",11,"Pierre Clerc (frère), Moyse Clerc (frère), Marie Clerc (soeur)","2C994","M"],
+["0074","5/7/1688","Bressieux","Clerc","Jean","M,F","Immeubles","Jean Gros","Baillage de Saint Marcellin",48,"Et Jean Bonnet acquiéreur | 1 F (Femme)","2C994","M"],
+["0075","4/7/1688","Bressieux","Jourdan","Jean","M","Immeubles","Jean Ardoin","Baillage de Saint Marcellin",27,"","2C994","M"],
+["0076","4/7/1688","Bressieux","Doluie","Gavosme","M,F","Immeubles","Nicolas Provin","Baillage de Saint Marcellin",6,"Autres personnes : 1 F (Femme)","2C994","M"],
+["0077","4/7/1688","Bressieux","Sandin","Pierre","M","Immeubles","Pierre Gellas","Baillage de Saint Marcellin",7,"dit Molure","2C994","M"],
+["0078","4/7/1688","Bressieux","Gelas Frusche","Jean","M","Immeubles","Henry Gelas","Baillage de Saint Marcellin",20,"Henry Gelas est laboureur","2C994","M"],
+["0079","6/7/1688","Bressieux","Paseal","Madelene","M,F","Immeubles","Sauvaire Vadenne","Baillage de Saint Marcellin",63,"Acquéreur = Consul de Bressieux","2C994","M"],
+["0080","4/7/1688","Beaurepaire","Cormond","Daniel","M","Immeubles","Jacques Chorieu","Baillage de Saint Marcellin",25,"","2C994","M"],
+["0081","4/7/1688","Beaurepaire","Gautier","Marie","M,F","X","Joseph Robin","Baillage de Saint Marcellin",91,"Autres personnes : Isaac Amband","2C994","M"],
+["0082","4/7/1688","Beaurepaire","Bourmiol","Gabrielle","F","Immeubles","Françoise Borin","Baillage de Saint Marcellin",180,"","2C994","F"],
+["0083","4/7/1688","Beaurepaire","De Pécat","Anne","M,F","Immeubles","Sebastien Perrieu","Baillage de Saint Marcellin",1000,"Dame de Champinel | Pierre Bardomenche (Mari (veuve))","2C994","M"],
+["0084","6/7/1688","Beaurepaire","Divers","Religionnaires","X","Immeubles","Sebastien Perrieu","Baillage de Saint Marcellin",115,"","2C994","M"],
+["0085","7/6/1688","Villeperdrix","Guille","Jean","M","Immeubles","Gabriel Moriel","Judicature de Dye",10,"","2C997","M"],
+["0086","7/6/1688","Villeperdrix","Plante","Anthoine","M","Immeubles","Estienne Rasclau","Judicature de Dye",30,"","2C997","M"],
+["0087","27/6/1688","Valance","Bessonet","Claude","M","Une maison","Louis Genevier","Sénéchaussée de Valance",110,"Autres personnes : Bernard Bessonet (frère)","2C995","M"],
+["0088","27/6/1688","Valance","Bellon","Jean","M,F,E","Immeubles","Claude Roche","Sénéchaussée de Valance",72,"Claude Roche est praticien | Anne Bellon (Femme), Isabeau Bellon","2C995","M"],
+["0089","27/6/1688","Bourg les Valance","Berard","Jean","M","Immeubles","Sebastien Raymond","Sénéchaussée de Valance",69,"Jean Berard est chapelier","2C995","M"],
+["0090","27/6/1688","Valance","Rolland","Jacques","M,F","Immeubles","Louis Borie","Sénéchaussée de Valance",14,"Autres personnes : 1 F (Femme)","2C995","M"],
+["0091","27/6/1688","Valance","Bouillane","Jean","M","Immeubles","Jean Moulin","Sénéchaussée de Valance",4.5,"","2C995","M"],
+["0092","27/6/1688","Non précisé","Chozel","Barthelemy","M","Immeubles","Daniel Chozet","Sénéchaussée de Valance",40,"","2C995","M"],
+["0093","28/6/1688","Valance","Guiot","Barthelemy","M","Immeubles","François Rondette","Sénéchaussée de Valance",55,"","2C995","M"],
+["0094","27/6/1688","Valance","Aubert","Lucresse","M,F","Immeubles","Antoine Durand","Sénéchaussée de Valance",55,"Autres personnes : Daniel Leottin (Mari décédé)","2C995","M"],
+["0095","27/6/1688","Valance","Barde","Pierre","M","Immeubles","Claude du Buisson","Sénéchaussée de Valance",80,"","2C995","M"],
+["0096","27/6/1688","Valance","Consistoire","Consistoire","X","Immeubles","François Louis Valette","Sénéchaussée de Valance",6,"François Louis Valette est frère épiscopal","2C995","M"],
+["0097","27/6/1688","Valance","Bouvard","Estienne","M","Immeubles","Antoine Sauvier","Sénéchaussée de Valance",5,"","2C995","M"],
+["0098","27/6/1688","Chabeuil","Sacouly","Jean Clément","M","Immeubles","François Clement Sacouly","Sénéchaussée de Valance",15,"","2C995","M"],
+["0099","27/6/1688","Chabeuil","Pascaud","Jean","M","Immeubles","Pierre Beynat","Sénéchaussée de Valance",4,"","2C995","M"],
+["0100","27/6/1688","Chabeuil","Jobert","Pierre","M","Immeubles","Claude Didon","Sénéchaussée de Valance",20,"Didon est un Bourgeois habitant à Bourg les Valance","2C995","M"],
+["0101","27/6/1688","Chabeuil","Morin","Pierre","M","Immeubles","André Roux","Sénéchaussée de Valance",26,"","2C995","M"],
+["0102","27/6/1688","Chabeuil","Barne","Damoiselle","F","Immeubles","François Louis Valette","Sénéchaussée de Valance",60,"","2C995","M"],
+["0103","27/6/1688","Chabeuil","Faux","Daniel","M","Immeubles","André Roux","Sénéchaussée de Valance",16,"Autres personnes : Paul Obert","2C995","M"],
+["0104","27/6/1688","Chabeuil","Obert","Jean","M","Immeubles","Joseph Bigeard","Sénéchaussée de Valance",46,"","2C995","M"],
+["0105","27/6/1688","Chabeuil","Cheyssiere","Marie","F","Immeubles","Pierre Reynard","Sénéchaussée de Valance",55,"Autres personnes : Caterine Cheyssiere","2C995","M"],
+["0106","28/8/1688","Chabeuil","Massot","Daniel","M","Immeubles","Jacques Raymond","Sénéchaussée de Valance",50,"Autres personnes : Jacques Brenot, Pierre Lempeysa","2C995","M"],
+["0107","27/6/1688","Chateauneuf d'isère","Chambaud","Jean","M","Immeubles","Pierre Dumas","Sénéchaussée de Valance",36,"Autres personnes : Mathieu Chambaud (frère)","2C995","M"],
+["0108","27/6/1688","Chateauneuf d'isère","Chiron","Gabriel","M","Immeubles","Pierre Chiron","Sénéchaussée de Valance",66,"","2C995","M"],
+["0109","27/6/1688","Chateauneuf d'isère","Beymin","Grene","M","Immeubles","Barthelemy Molin","Sénéchaussée de Valance",210,"","2C995","M"],
+["0110","27/6/1688","Chateauneuf d'isère","Chambaud","Anthoine","M","Immeubles","Jean Louis Boniface","Sénéchaussée de Valance",3,"","2C995","M"],
+["0111","27/6/1688","Chateauneuf d'isère","Cros","Théophile","M","Immeubles","Estienne Boux","Sénéchaussée de Valance",5,"","2C995","M"],
+["0112","27/6/1688","Chateauneuf d'isère","Faure","Marie","F","Immeubles","Antoine Mirebel","Sénéchaussée de Valance",24,"","2C995","M"],
+["0113","7/6/1688","Bouvières","Bonhomme","Daniel","M","Immeubles","Louis Archer","Judicature de Dye",78,"","2C997","M"],
+["0114","7/6/1688","Villeperdrix","Ridet","Abraham","M","Immeubles","Barthelemy Barnouin","Judicature de Dye",18,"","2C997","M"],
+["0115","6/6/1688","Estables","Unquain","Jean","M","Immeubles","Jeanne Unquain","Judicature de Dye",4,"","2C997","F"],
+["0116","6/6/1688","Estables","Voges","Pierre","M","Immeubles","Abraham Bouyer","Judicature de Dye",30,"Autres personnes : Louis Achard, Barthelemy Carton, Olimpe Boyeu","2C997","M"],
+["0117","7/6/1688","Romeyer","Cornillon","François","M","Immeubles","Jacques Baron","Judicature de Dye",4,"","2C997","M"],
+["0118","6/6/1688","Romeyer","Vignon","David","M","Immeubles","Claude Boissin","Judicature de Dye",4,"","2C997","M"],
+["0119","6/6/1688","Romeyer","Cours","Elye","","Immeubles","Jean Cros","Judicature de Dye",0.75,"","2C997","M"],
+["0120","6/6/1688","Romeyer","Pronsaut","Dominique","M","Immeubles","Estienne Pronsaut","Judicature de Dye",1,"","2C997","M"],
+["0121","6/6/1688","Romeyer","Garcin","Jacques","M","Immeubles","Jean Cros","Judicature de Dye",1.5,"","2C997","M"],
+["0122","6/6/1688","Romeyer","Barnier","Pierre","M","Immeubles","Jacques Faure","Judicature de Dye",5,"Autres personnes : Barnier Claude","2C997","M"],
+["0123","6/6/1688","Romeyer","Gros","Anthoine","M","Immeubles","Jean Cros","Judicature de Dye",3,"","2C997","M"],
+["0124","6/6/1688","Romeyer","Chapaix","Jean","M","Immeubles","Anthoine Chapaix","Judicature de Dye",5,"","2C997","M"],
+["0125","6/6/1688","Romeyer","Boissière","Gaspard","M","Immeubles","Claude Boissière","Judicature de Dye",9,"","2C997","M"],
+["0126","6/6/1688","Romeyer","Conillon","Jean","M","Immeubles","François Garcin","Judicature de Dye",5,"","2C997","M"],
+["0127","6/6/1688","Romeyer","Garin","Barthelemy","M","Immeubles","Jean Vignon","Judicature de Dye",1.5,"","2C997","M"],
+["0128","6/6/1688","Saillans","Divers","Religionnaires","M","Immeubles","François Archimard","Judicature de Dye",130,"17 personnes","2C997","M"],
+["0129","6/6/1688","Lumières","Sevic","David","M,F","Immeubles","Anthoine Chancel","Judicature de Dye",2,"Autres personnes : 1 F (Femme)","2C997","M"],
+["0130","6/6/1688","Aurel","Ginoux","Daniel","M","Immeubles","Jacquin François","Judicature de Dye",19,"Autres personnes : Louis Ginoux","2C997","M"],
+["0131","6/6/1688","Aurel","Boutin","Elie","M","Immeubles","Claude Roux","Judicature de Dye",3.5,"","2C997","M"],
+["0132","6/6/1688","Aurel","Boutin","Gabriel","M","Immeubles","Louis Boutin","Judicature de Dye",9,"","2C997","M"],
+["0133","6/6/1688","Aurel","Marcel","Pierre","M","Immeubles","Marye Terrasson","Judicature de Dye",3,"Acquiéreuse veuve de Michel Marcel","2C997","F"],
+["0134","6/6/1688","Aurel","Richard","Adam","M","Immeubles","Anthoine Sauvan","Judicature de Dye",66,"","2C997","M"],
+["0135","6/6/1688","Sourcinet","Boussieu","Margueritte","M","Immeubles","Jean Sauné","Judicature de Dye",1.5,"","2C997","M"],
+["0136","6/6/1688","Sourcinet","Juard","Pierre","M","Immeubles","Daniel Blanc","Judicature de Dye",8,"","2C997","M"],
+["0137","6/6/1688","Sourcinet","Reynaud","Claude","M","Immeubles","Adam Reynaud","Judicature de Dye",25,"","2C997","M"],
+["0138","6/6/1688","Sourcinet","Marin Sarteroy","Jean","M","Immeubles","Daniel Gondouin","Judicature de Dye",33,"Autres personnes : Pierre Lombard","2C997","M"],
+["0139","6/6/1688","Beaurières","Savarel","Anthoine","M","Immeubles","Pierre Mosnier","Judicature de Dye",4,"","2C997","M"],
+["0140","6/6/1688","Beaurières","Achard","Pierre","M","Immeubles","Joseph Vouvière","Judicature de Dye",4,"","2C997","M"],
+["0141","6/6/1688","Beaurières","Romiven","Henry","M","Immeubles","Jean Giraud","Judicature de Dye",3,"","2C997","M"],
+["0142","6/6/1688","Beaurières","Gachet","Pierre","M","Immeubles","Jean Blanc","Judicature de Dye",23,"","2C997","M"],
+["0143","6/6/1688","Beaurières","Audin","Sébastien","M","Immeubles","Jean Bernard","Judicature de Dye",2,"Se faisant fort de Magdelaine Rafel","2C997","M"],
+["0144","6/6/1688","Beaurières","Hugon","Claude","M","Immeubles","Jean Bivaud","Judicature de Dye",60,"Provenant du premier mari de la femme","2C997","M"],
+["0145","06/06/1686","Non précisé","Bernard","Estienne","M","Immeubles","Estienne Michel","Judicature de Dye",7,"","2C997","M"],
+["0146","6/6/1688","Lesches","Bernard","Daniel","M,E","Immeubles","Jean Blain","Judicature de Dye",5,"Autres personnes : Anthoine Bernard","2C997","X"],
+["0147","6/6/1688","Lesches","Armand","Michel","M","Immeubles","Blain","Judicature de Dye",325,"","2C997","M"],
+["0148","6/6/1688","Lesches","Ripert","Izabeau","M","Immeubles","David Bres","Judicature de Dye",75,"","2C997","M"],
+["0149","6/6/1688","Lutz","Laurans","Pierre","M","Immeubles","Claude Girard","Judicature de Dye",60,"","2C997","M"],
+["0150","6/6/1688","Laval d'Aix","Bastieu","David","M","Immeubles","Isac Borel","Judicature de Dye",12,"","2C997","M"],
+["0151","6/6/1688","Aix","Lombard","Michel","M","Immeubles","Samson Lombard","Judicature de Dye",3,"","2C997","M"],
+["0152","6/6/1688","Aix","Arthaud","Olimpe","M","Meubles","Samuel Anteaume","Judicature de Dye",39,"2 enchérisseurs supplémentaires : Josseanne et Lombard","2C997","M"],
+["0153","6/6/1688","Paroisse de Menglon","Moutier","Jean","M","Immeubles","Joseph Bonnet","Judicature de Dye",23,"","2C997","M"],
+["0154","6/6/1688","Paroisse de Menglon","Faure","Estienne","M","Immeubles","Charles Isouard","Judicature de Dye",14,"","2C997","M"],
+["0155","6/6/1688","Paroisse de Menglon","Michel","Izac","F","Immeubles","Pierre Soutaud","Judicature de Dye",12,"Autres personnes : 1 F (Sa femme)","2C997","M"],
+["0156","6/6/1688","Lenglos ou lesgalans","Bertrand","Pierre","M","Immeubles","Religieuses ursulines","Judicature de Dye",140,"Autres personnes : Jean Bertrand","2C997","F"],
+["0157","6/6/1688","Paroisse de Menglon","Laurans","Vivyan","M","Immeubles","Barthelemy Eydos","Judicature de Dye",3,"","2C997","M"],
+["0158","6/6/1688","Paroisse de Menglon","Bonnard","Jacques","M","Immeubles","Anne Perrail","Judicature de Dye",3,"","2C997","F"],
+["0159","6/6/1688","Paroisse de Menglon","Moutier","Jean","M","Immeubles","Alexandre Jobert","Judicature de Dye",45,"","2C997","M"],
+["0160","6/6/1688","Menglon","Rambaud","Estienne","M","Immeubles","Jacques Rambaud","Judicature de Dye",13,"","2C997","M"],
+["0161","6/6/1688","Menglon","Trophe","Jeanne","F","Immeubles","Pierre Guaymard","Judicature de Dye",16,"","2C997","M"],
+["0162","6/6/1688","Menglon","Martron","Claude","M,F","Immeubles","Daniel Girard","Judicature de Dye",18,"Autres personnes : 1 F (Sa femme), Anthoine Richard, Jean Rebialai, Daniel Truc","2C997","M"],
+["0163","6/6/1688","Menglon","Roux","Paul","M","Immeubles","Guillot","Judicature de Dye",9.5,"","2C997","M"],
+["0164","6/6/1688","Menglon","Isoard","Estienne","M","Immeubles","Charles Isouard","Judicature de Dye",13,"","2C997","M"],
+["0165","6/6/1688","Menglon","Rambaud","Jean","M","Immeubles","Baltezard Rambaud","Judicature de Dye",6.5,"","2C997","M"],
+["0166","6/6/1688","Menglon","Goucellin","Pierre","M","Immeubles","Alexandre Jobert","Judicature de Dye",5,"","2C997","M"],
+["0167","6/6/1688","Menglon","Bontoux","Estienne","M","Immeubles","Mathieu Robert","Judicature de Dye",1.5,"","2C997","M"],
+["0168","6/6/1688","Menglon","Goucellin","Adam","M","Immeubles","Alexandre Jobert","Judicature de Dye",4,"","2C997","M"],
+["0169","6/6/1688","Marignac","Martin","Pierre","M","Immeubles","Martin Poudrel","Judicature de Dye",6,"","2C997","M"],
+["0170","6/6/1688","Marignac","Domas","Margueritte","F","Immeubles","Anthoine Marcel","Judicature de Dye",10,"","2C997","M"],
+["0171","6/6/1688","Marignac","Raillon","Estienne","M","Immeubles","Pierre Freau","Judicature de Dye",7,"","2C997","M"],
+["0172","6/6/1688","Marignac","du Sèvre","Pierre","M,F","Immeubles","Louis du Sèvre","Judicature de Dye",3,"Autres personnes : Jeanne Reboulet (épouse)","2C997","M"],
+["0173","6/6/1688","Marignac","Marcel","Anthoine","M","Immeubles","Guillaume Chaix","Judicature de Dye",3,"","2C997","M"],
+["0174","6/6/1688","Marignac","Domas","Estienne","M","Immeubles","Michel Domas","Judicature de Dye",14,"","2C997","M"],
+["0175","6/6/1688","Marignac","de la Peine","David","M","Immeubles","Anthoine de la Peine","Judicature de Dye",15,"","2C997","M"],
+["0176","6/6/1688","Marignac","Giraud","Béatrice","F","Immeubles","Jean Giraud","Judicature de Dye",7,"","2C997","M"],
+["0177","6/6/1688","Saint Romans","Garin","Jacquin","M","Immeubles","Jean de Laignes","Judicature de Dye",3,"","2C997","M"],
+["0178","6/6/1688","Saint Romans","Joubert","Catherine","F","Immeubles","Jean de Laignes","Judicature de Dye",4,"Provenant au tiers de succession de son père","2C997","M"],
+["0179","6/6/1688","Saint Romans","Ermand","Pierre","M","Immeubles","Mathieu Nicolas","Judicature de Dye",5,"","2C997","M"],
+["0180","6/6/1688","Saint Romans","Cros","Jean-Pierre","M","Immeubles","Jean Cros","Judicature de Dye",5,"","2C997","M"],
+["0181","6/6/1688","Saint Romans","Pomier","David","M","Immeubles","Estienne Martin","Judicature de Dye",3,"","2C997","M"],
+["0182","27/6/1688","Clion Esclot","Pisot","Jean","M","Immeubles","Jean Pisot","Sénéchaussée de Valance",18,"Acquéreur est le fils","2C995","M"],
+["0183","27/6/1688","Beaumont","Divers","Religionnaires","X","Immeubles","Jean Bevergues","Sénéchaussée de Valance",230,"18 religionnaires","2C995","M"],
+["0184","23/6/1688","Mantelus","Divers","Religionnaires","X","Immeubles","Louis Bourgeois","Sénéchaussée de Valance",120,"5 religionnaires","2C995","M"],
+["0185","27/6/1688","Estoile","Gourdol","Charles","M,F","Immeubles","Judith Gourdol","Sénéchaussée de Valance",6,"Autres personnes : Françoise Gourdol (épouse)","2C995","F"],
+["0186","27/6/1688","Loriol","Divers","Religionnaires","X","Immeubles","Jacques Robin","Sénéchaussée de Valance",330,"Biens de consistoires, Et deuxième acquiéreur Antoine Bousant","2C995","M"],
+["0187","27/6/1688","Alixan","Romeyre","Jean","M","Immeubles","Pierre Voiron","Sénéchaussée de Valance",66,"","2C995","M"],
+["0188","6/7/1688","Beaurepaire","Vertouillat","Jeanne","F","Immeubles","Imbert Oucet","Baillage de Saint Marcellin",57,"","2C994","M"],
+["0189","4/7/1688","Chatonay","Minau","Jeanne","M,F","Immeubles","Pierre Gormon","Baillage de Saint Marcellin",135,"Autres personnes : Jacques Régis, Louise Durand","2C994","M"],
+["0190","4/7/1688","Chatonay","Phelipot","Izabeau","M,F","Cimetière","Jean Suson","Baillage de Saint Marcellin",30,"Acquiéreur est notaire, Biens de consistoires | Autres personnes : Pierre Pimchat (époux)","2C994","M"],
+["0191","4/7/1688","Chatonay","Piolat","Pierre","M","Immeubles","Gaspard Piolat","Baillage de Saint Marcellin",72,"","2C994","M"],
+["0192","4/7/1688","Chatonay","Nucas","Ester","F","Maison","Jean Suson","Baillage de Saint Marcellin",2.3,"Acquiéreur = notaire","2C994","M"],
+["0193","6/7/1688","Chatonay","Fron","Claude","M","Immeubles","Benjamin Phelipeaux","Baillage de Saint Marcellin",400,"","2C994","M"],
+["0194","4/7/1688","Saint Antoine","Divers","Religionnaires","X","Immeubles","François Borel","Baillage de Saint Marcellin",950,"Biens de consistoires, 6 personnes","2C994","M"],
+["0195","4/7/1688","Brion","Divers","Religionnaires","X","Immeubles","Jean Lambert","Baillage de Saint Marcellin",15,"4 religionnaires","2C994","M"],
+["0196","4/7/1688","La Coste Saint André","Divers","Religionnaires","X","Immeubles","Jean Nuguer","Baillage de Saint Marcellin",725,"Biens de consistoires, 7 religionnaires","2C994","M"],
+["0197","4/7/1688","Saint Jean d'Embournay","Pontet","Judith","M,F","Immeubles","Jean Suson","Baillage de Saint Marcellin",80,"Veuve de Jacques Giraud et Jacques d'Hure | Autres personnes : Jacques Giraud (époux)","2C994","M"],
+["0198","4/7/1688","Saint Jean d'Embournay","Lurieu","Louis","M","Immeubles","Baltezard Baugevand","Baillage de Saint Marcellin",470,"","2C994","M"],
+["0199","4/7/1688","Roybon","Divers","Religionnaires","M","Immeubles","Laurens Chabeul","Baillage de Saint Marcellin",880,"37 religionnaires","2C994","M"],
+["0200","4/7/1688","Saint Vallier","Villard","Estienne","M","Immeubles","Pierre Antoine","Baillage de Saint Marcellin",280,"","2C994","M"],
+["0201","4/7/1688","Saint Etienne de Saint Geoire","Divers","Religionnaires","M","Immeubles","Jean Lambert","Baillage de Saint Marcellin",105,"11 religionnaires","2C994","M"],
+["0202","4/7/1688","Clerieux","Arnaud","Jean","M","Immeubles","Pierre du Palais de Sibaud","Baillage de Saint Marcellin",45,"","2C994","M"],
+["0203","4/7/1688","Saint Apolinard","Aslandes","Isabeau","M","Immeubles","Jean Vicat","Baillage de Saint Marcellin",4,"","2C994","M"],
+["0204","6/7/1688","Saint Apolinard","Agevoz","Théophile","M","Immeubles","François Jouves","Baillage de Saint Marcellin",10,"","2C994","M"],
+["0205","4/7/1688","Saint Gervais","Penssu","Pierre","M","Immeubles","Jean Penssu","Baillage de Saint Marcellin",18,"","2C994","M"],
+["0206","4/7/1688","Saint Gervais","Gouy","Jean","M","Immeubles","Jean Pouvroy","Baillage de Saint Marcellin",20,"","2C994","M"],
+["0207","4/7/1688","Latbay","Oreil","Pierre","M","Immeubles","Pierre Buisson","Baillage de Saint Marcellin",46,"","2C994","M"],
+["0208","4/7/1688","Latbay","Consistoire","Consistoire","M","Immeubles","Jacques Corué","Baillage de Saint Marcellin",9,"","2C994","M"],
+["0209","4/7/1688","Latbay","Fournet","Joseph","M","Immeubles","Jean Lambert","Baillage de Saint Marcellin",30,"","2C994","M"],
+["0210","4/7/1688","L'albenc","Tondar","Sara","F","Immeubles","Jean Lambert","Baillage de Saint Marcellin",80,"","2C994","M"],
+["0211","4/7/1688","L'albenc","Pecat","Cezard","M","Immeubles","Baltezard Baugevand","Baillage de Saint Marcellin",480,"","2C994","M"],
+["0212","6/7/1688","Autrans","Pecat","Cezard","M","Immeubles","Antoine Gony","Baillage de Saint Marcellin",160,"","2C994","M"],
+["0213","4/7/1688","Pont-en-Royans","Blanchon","Anne","M,F","Immeubles","Antoine Duga","Baillage de Saint Marcellin",24,"Veuve | Autres personnes : Moyse Nacaire (époux)","2C994","M"],
+["0214","4/7/1688","Pont-en-Royans","Vancon Veaux","Anne","F","Immeubles","Jean Chaix","Baillage de Saint Marcellin",26,"","2C994","M"],
+["0215","4/7/1688","Pont-en-Royans","Archimard","Jean","M","Immeubles","Barthelemy Buisson","Baillage de Saint Marcellin",12,"","2C994","M"],
+["0216","4/7/1688","Pont-en-Royans","Susy","Michel","M,F","Immeubles","Antoine Baillon","Baillage de Saint Marcellin",15,"Autres personnes : 1 F (épouse)","2C994","M"],
+["0217","4/7/1688","Pont-en-Royans","Albin","Jean","M","Immeubles","Pierre Taros","Baillage de Saint Marcellin",61,"Autres personnes : Pierre Albin","2C994","M"],
+["0218","4/7/1688","Pont-en-Royans","Bresson","Barthelemy","M","Immeubles","Gaston Audier","Baillage de Saint Marcellin",75,"","2C994","M"],
+["0219","4/7/1688","Pont-en-Royans","Archimard","André","M","Immeubles","Jacques Lambaton","Baillage de Saint Marcellin",31,"","2C994","M"],
+["0220","4/7/1688","Pont-en-Royans","Macaire","Izac","M","Immeubles","Pierre Huros","Baillage de Saint Marcellin",36,"","2C994","M"],
+["0221","5/7/1688","Pont-en-Royans","Odieu","Jean","M","Immeubles","Alexandre Pasealia","Baillage de Saint Marcellin",20,"","2C994","M"],
+["0222","5/7/1688","Pont-en-Royans","Bousson","Philippes","M","Immeubles","Alexandre Pasealia","Baillage de Saint Marcellin",220,"Autres personnes : Jacques Rancon, Louis Soffroy de la tour","2C994","M"],
+["0223","4/7/1688","Pont-en-Royans","Bertrand","Jean","M","Immeubles","Pierre Saujon","Baillage de Saint Marcellin",14,"","2C994","M"],
+["0224","4/7/1688","Pont-en-Royans","Terros","Daniel","M","Immeubles","Pierre Terros","Baillage de Saint Marcellin",38,"","2C994","M"],
+["0225","4/7/1688","Pont-en-Royans","Pourroy","Pierre","M","Immeubles","Alphonse Pourroy","Baillage de Saint Marcellin",6,"","2C994","M"],
+["0226","4/7/1688","Pont-en-Royans","Uzol","Jean","M","Immeubles","Jacques Clos","Baillage de Saint Marcellin",13,"","2C994","M"]
+    ];
+
+    const data = RAW.map(r => Object.fromEntries(COLS.map((c,i)=>[c,r[i]])));
+    let filtered = [...data], sortCol = "id", sortAsc = true, countMode = 0;
+    const $ = s => document.querySelector(s);
+
+    /* ---- UTILITAIRES ---- */
+    function escapeHtml(v){
+      return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
+    }
+    function parseDate(s){const p=String(s).split("/");return new Date(p[2],(p[1]||1)-1,p[0]||1);}
+    function compCat(c){
+      if(!c||c==="X")return"X";
+      if(c==="M")return"M";
+      if(c==="F")return"F";
+      return"MF";
+    }
+
+    /* Est-ce une confiscation collective (Divers Religionnaires) ? */
+    function isCollective(r){
+      return r.nom === "Divers" && String(r.prenom).toLowerCase().includes("religion");
+    }
+
+    /* Nombre de personnes selon la composition ("M,F" → 2, "M,F,E" → 3, "2M1F" → 3) */
+    function parseCompCount(comp){
+      if(!comp||comp==="X")return 1;
+      const explicit = comp.match(/(\d+)[MFE]/g);
+      if(explicit) return explicit.reduce((s,t)=>{const m=t.match(/\d+/);return s+parseInt(m[0]);},0);
+      const parts = comp.split(",").map(p=>p.trim()).filter(p=>["M","F","E"].includes(p));
+      return parts.length||1;
+    }
+
+    /* Personnes supplémentaires mentionnées dans précisions ("Autres personnes : 1 F, 1 E" → 2) */
+    function parseAutresPersonnes(prec){
+      if(!prec)return 0;
+      const m = String(prec).match(/Autres personnes\s*:\s*(.+)/i);
+      if(!m)return 0;
+      const parts = m[1].split(",");
+      let count=0;
+      for(const p of parts){
+        const num=p.trim().match(/^(\d+)/);
+        if(num)count+=parseInt(num[1]);
+        else if(p.trim().length>1)count+=1; // personne nommée
+      }
+      return count;
+    }
+
+    /* Compte les réformés selon le mode choisi */
+    function countForMode(r, mode){
+      if(mode===0) return 1;
+
+      // Mode 1 : collective → nombre précisions, sinon 1
+      if(mode===1){
+        if(isCollective(r)){
+          const m=String(r.precisions).match(/\d+/);
+          return m?parseInt(m[0]):1;
+        }
+        return 1;
+      }
+
+      // Mode 2 : collective → nombre précisions, sinon comp + autres personnes
+      if(isCollective(r)){
+        const m=String(r.precisions).match(/\d+/);
+        return m?parseInt(m[0]):1;
+      }
+      const base = parseCompCount(r.comp);
+      const autres = parseAutresPersonnes(r.precisions);
+      return base + autres;
+    }
+
+    /* ---- SÉLECTS ---- */
+    function initSelects(){
+      [...new Set(data.map(r=>r.lieu))].sort((a,b)=>a.localeCompare(b,"fr"))
+        .forEach(l=>{const o=document.createElement("option");o.value=l;o.textContent=l;$("#f-lieu").appendChild(o);});
+      [...new Set(data.map(r=>r.juridiction))].sort((a,b)=>a.localeCompare(b,"fr"))
+        .forEach(j=>{const o=document.createElement("option");o.value=j;o.textContent=j;$("#f-juridiction").appendChild(o);});
+    }
+
+    /* ---- FILTRES ---- */
+    function applyFilters(){
+      const q=$("#search").value.trim().toLowerCase();
+      const comp=$("#f-comp").value, ga=$("#f-genreAcq").value;
+      const jur=$("#f-juridiction").value, lieu=$("#f-lieu").value;
+      filtered=data.filter(r=>{
+        if(q){const h=[r.id,r.date,r.lieu,r.nom,r.prenom,r.comp,r.bien,r.acquereur,r.juridiction,r.valeur,r.genreAcq,r.source,r.precisions].join(" ").toLowerCase();if(!h.includes(q))return false;}
+        if(comp&&compCat(r.comp)!==comp)return false;
+        if(ga&&r.genreAcq!==ga)return false;
+        if(jur&&r.juridiction!==jur)return false;
+        if(lieu&&r.lieu!==lieu)return false;
+        return true;
+      });
+      renderTable();
+    }
+
+    /* ---- TRI ---- */
+    function sortBy(col){
+      col===sortCol?(sortAsc=!sortAsc):(sortCol=col,sortAsc=true);
+      renderTable();
+    }
+    const sortLabels={id:"ID",date:"Date",lieu:"Lieu",nom:"Nom",prenom:"Prénom",comp:"Composition",bien:"Bien confisqué",acquereur:"Acquéreur",juridiction:"Institution confiscatoire",valeur:"Valeur",genreAcq:"Genre acq.",source:"Source",precisions:"Précisions"};
+
+    /* ---- STATISTIQUES ---- */
+    const modeLabels = [
+      ["Actes de confiscation","actes dans la sélection"],
+      ["Réformés, collectifs décomptés","actes collectifs décomptés individuellement"],
+    ];
+
+    function updateStats(){
+      const vals=filtered.map(r=>Number(r.valeur)).filter(v=>!isNaN(v));
+      const total=vals.reduce((a,b)=>a+b,0);
+      const nbActes=filtered.length;
+      const nbReformes=filtered.reduce((s,r)=>s+countForMode(r,countMode),0);
+
+      const [lbl,sub]=modeLabels[countMode];
+      $("#metric-main-label").textContent=lbl;
+      $("#metric-main-sub").textContent=sub;
+      $("#st-total").textContent=(countMode===0?nbActes:nbReformes).toLocaleString("fr-FR");
+      const diviseur = (countMode===1) ? nbReformes : nbActes;
+      const sousLabelMoy = (countMode===1) ? "par réformé confisqué" : "par confiscation";
+      $("#st-val").textContent=Math.round(total).toLocaleString("fr-FR");
+      $("#st-moy").textContent=diviseur?Math.round(total/diviseur).toLocaleString("fr-FR"):"—";
+      document.querySelector("#metric-moy-sub").textContent=sousLabelMoy;
+      $("#st-lieux").textContent=new Set(filtered.map(r=>r.lieu)).size.toLocaleString("fr-FR");
+      $("#st-acq").textContent=new Set(filtered.map(r=>r.acquereur)).size.toLocaleString("fr-FR");
+    }
+
+    /* ---- TABLEAU ---- */
+    function renderTable(){
+      const rows=[...filtered].sort((a,b)=>{
+        let va=a[sortCol],vb=b[sortCol];
+        if(sortCol==="date"){va=parseDate(va);vb=parseDate(vb);}
+        else if(sortCol==="valeur"){va=Number(va);vb=Number(vb);}
+        else{va=String(va??"").toLowerCase();vb=String(vb??"").toLowerCase();}
+        if(va<vb)return sortAsc?-1:1;if(va>vb)return sortAsc?1:-1;return 0;
+      });
+
+      // --- Tableau classique ---
+      $("#tbody").innerHTML=rows.map(r=>{
+        const coll=isCollective(r);
+        const count=countForMode(r,countMode);
+        const showPill = countMode>0 && count>1;
+        const pillText = coll ? `${count} réformés` : `${count} pers.`;
+        const pill = showPill ? `<span class="count-pill visible">${escapeHtml(pillText)}</span>` : "";
+        return `<tr${coll?' class="is-collective"':''}>
+          <td class="mono">${escapeHtml(r.id)}</td>
+          <td>${escapeHtml(r.date)}</td>
+          <td>${escapeHtml(r.lieu)}</td>
+          <td><strong>${escapeHtml(r.nom)}</strong></td>
+          <td>${escapeHtml(r.prenom)}</td>
+          <td><span class="badge">${escapeHtml(r.comp)}</span></td>
+          <td>${escapeHtml(r.bien)}</td>
+          <td>${escapeHtml(r.acquereur)}</td>
+          <td class="secondary">${escapeHtml(r.juridiction)}</td>
+          <td class="num">${Number(r.valeur).toLocaleString("fr-FR")}<span class="num-unit">l.t.</span></td>
+          <td><span class="badge">${escapeHtml(r.genreAcq)}</span></td>
+          <td class="secondary">${escapeHtml(r.source)}</td>
+          <td class="precisions">${escapeHtml(r.precisions)}${pill}</td>
+        </tr>`;
+      }).join("");
+
+      // --- Vue fiches (mobile) ---
+      $("#cardsWrap").innerHTML=rows.map(r=>{
+        const coll=isCollective(r);
+        const count=countForMode(r,countMode);
+        const showPill = countMode>0 && count>1;
+        const pill = showPill ? `<span class="badge" style="color:var(--accent);border-color:rgba(1,105,111,.25);background:var(--accent-soft)">${coll?count+' réformés':count+' pers.'}</span>` : "";
+        const prec = r.precisions ? `<div class="card-precisions">${escapeHtml(r.precisions)}</div>` : "";
+        const nom = coll ? escapeHtml(r.prenom) : `${escapeHtml(r.nom)}${r.prenom?' <span style="font-weight:400">'+escapeHtml(r.prenom)+'</span>':""}`;
+        return `<div class="card${coll?' is-collective':''}">
+          <div class="card-header">
+            <div>
+              <div class="card-name">${nom}</div>
+              <div class="card-id">${escapeHtml(r.id)} · ${escapeHtml(r.date)}</div>
+            </div>
+            <div class="card-valeur">${Number(r.valeur).toLocaleString("fr-FR")}<span>l.t.</span></div>
+          </div>
+          <div class="card-meta">
+            <strong>${escapeHtml(r.lieu)}</strong>
+            <span>·</span>
+            <span>${escapeHtml(r.bien)}</span>
+          </div>
+          <div class="card-field">Acquéreur : <strong>${escapeHtml(r.acquereur)}</strong></div>
+          <div class="card-badges">
+            <span class="badge">${escapeHtml(r.comp)}</span>
+            <span class="badge">Genre acq. : ${escapeHtml(r.genreAcq)}</span>
+            <span class="badge">${escapeHtml(r.juridiction)}</span>
+            <span class="badge">${escapeHtml(r.source)}</span>
+            ${pill}
+          </div>
+          ${prec}
+        </div>`;
+      }).join("");
+
+      const nbActes=rows.length;
+      const nbR=filtered.reduce((s,r)=>s+countForMode(r,countMode),0);
+      if(countMode===0){
+        $("#countLabel").textContent=`${nbActes} / ${data.length} actes affichés`;
+      } else {
+        $("#countLabel").textContent=`${nbActes} actes (${nbR.toLocaleString("fr-FR")} réformés confisqués dans la sélection)`;
+      }
+      $("#sortLabel").textContent=`Tri : ${sortLabels[sortCol]} ${sortAsc?"↑":"↓"}`;
+      updateStats();
+    }
+
+    /* ---- RESET ---- */
+    function resetFilters(){
+      $("#search").value="";
+      ["f-comp","f-genreAcq","f-juridiction","f-lieu"].forEach(id=>{document.getElementById(id).value="";});
+      filtered=[...data];sortCol="id";sortAsc=true;renderTable();
+    }
+
+    /* ---- INIT ---- */
+    document.addEventListener("DOMContentLoaded",()=>{
+      initSelects();
+      renderTable();
+
+      // Filtres
+      $("#search").addEventListener("input",applyFilters);
+      ["f-comp","f-genreAcq","f-juridiction","f-lieu"].forEach(id=>{
+        document.getElementById(id).addEventListener("change",applyFilters);
+      });
+      $("#resetBtn").addEventListener("click",resetFilters);
+
+      // Tri
+      document.querySelectorAll("[data-sort]").forEach(btn=>{
+        btn.addEventListener("click",()=>sortBy(btn.dataset.sort));
+      });
+
+      // Mode selector
+      document.querySelectorAll(".mode-btn").forEach(btn=>{
+        btn.addEventListener("click",()=>{
+          countMode=parseInt(btn.dataset.mode);
+          document.querySelectorAll(".mode-btn").forEach(b=>b.classList.toggle("active",b===btn));
+          renderTable();
+        });
+      });
+
+      // Popover "en savoir plus"
+      $("#modeInfoBtn").addEventListener("click",()=>{
+        $("#modePopover").classList.toggle("visible");
+      });
+      $("#modePopoverClose").addEventListener("click",()=>{
+        $("#modePopover").classList.remove("visible");
+      });
+
+      // Vue toggle (mobile)
+      let currentView = "cards";
+      function setView(v){
+        currentView = v;
+        $("#cardsWrap").classList.toggle("view-active", v==="cards");
+        $("#tableWrap").classList.toggle("view-active", v==="table");
+        $("#viewBtnCards").classList.toggle("active", v==="cards");
+        $("#viewBtnTable").classList.toggle("active", v==="table");
+      }
+      $("#viewBtnCards").addEventListener("click",()=>setView("cards"));
+      $("#viewBtnTable").addEventListener("click",()=>setView("table"));
+
+      // Licence
+      $("#closeLicense").addEventListener("click",()=>{
+        $("#licenseOverlay").classList.add("hidden");
+      });
+      $("#openLicenseFooter").addEventListener("click",()=>{
+        $("#licenseOverlay").classList.remove("hidden");
+      });
+      // Note méthodologique
+      const mt=$("#methodeToggle");
+      mt.addEventListener("click",()=>{
+        const open=$("#methodeBody").classList.toggle("visible");
+        mt.classList.toggle("open",open);
+        mt.setAttribute("aria-expanded",open?"true":"false");
+      });
+
+            $("#moreBtn").addEventListener("click",()=>{
+        $("#licenseMore").classList.toggle("visible");
+      });
+    });
+  </script>
+</body>
+</html>
